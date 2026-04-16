@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAA · 市场分析 AI Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* === Design System === */
+        :root {
+            --ink: #0d0d0d;
+            --paper: #f4f1ec;
+            --accent: #c23b22;
+            --accent-soft: rgba(194,59,34,0.08);
+            --dim1: #c23b22;
+            --dim2: #2a4a7f;
+            --dim3: #6b3fa0;
+            --dim4: #1a3a5c;
+            --dim5: #3d3d3d;
+            --muted: #8a8a8a;
+            --rule: #d4d0c8;
+            --card-shadow: 0 1px 3px rgba(13,13,13,0.06), 0 6px 16px rgba(13,13,13,0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === Navigation === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px;
+            height: 56px;
+            background: rgba(244,241,236,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav-logo {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+        /* === Hero Section === */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 60px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .hero-tag {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 0.1s;
+        }
+        .hero-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900;
+            font-size: 42px;
+            line-height: 1.2;
+            text-align: center;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 0.2s;
+        }
+        .hero-sub {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--muted);
+            text-align: center;
+            max-width: 540px;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 0.3s;
+        }
+        .hero-rule {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 28px auto 0;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === Input Card === */
+        .input-card {
+            max-width: 600px;
+            margin: 40px auto 0;
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards;
+            animation-delay: 0.5s;
+        }
+        .input-label {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 12px;
+            color: var(--ink);
+        }
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+        .input-row input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid var(--rule);
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-row input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        .btn-analyze {
+            padding: 14px 24px;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            white-space: nowrap;
+        }
+        .btn-analyze:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(194,59,34,0.25); }
+        .btn-analyze:active { transform: translateY(0); }
+        .btn-analyze:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
+
+        /* === Dimension Tags === */
+        .dim-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .dim-tag {
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 4px;
+            letter-spacing: 0.03em;
+            border: 1px solid;
+        }
+        .dim-tag.d1 { color: var(--dim1); border-color: var(--dim1); background: rgba(194,59,34,0.06); }
+        .dim-tag.d2 { color: var(--dim2); border-color: var(--dim2); background: rgba(42,74,127,0.06); }
+        .dim-tag.d3 { color: var(--dim3); border-color: var(--dim3); background: rgba(107,63,160,0.06); }
+        .dim-tag.d4 { color: var(--dim4); border-color: var(--dim4); background: rgba(26,58,92,0.06); }
+        .dim-tag.d5 { color: var(--dim5); border-color: var(--dim5); background: rgba(61,61,61,0.06); }
+
+        /* === Loading === */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(244,241,236,0.95);
+            z-index: 200;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .loading-overlay.active { display: flex; }
+        .loading-brand {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900;
+            font-size: 36px;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+        .loading-subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            margin-bottom: 32px;
+        }
+        .loading-steps {
+            width: 320px;
+        }
+        .ls-step {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 0;
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+            transition: all 0.3s;
+        }
+        .ls-step.done { color: var(--accent); }
+        .ls-step.running { color: var(--ink); font-weight: 700; }
+        .ls-dot {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700;
+            background: var(--rule);
+            color: var(--muted);
+            transition: all 0.3s;
+        }
+        .ls-step.done .ls-dot { background: var(--accent); color: #fff; }
+        .ls-step.running .ls-dot {
+            background: var(--ink); color: #fff;
+            animation: pulse 1.2s ease infinite;
+        }
+        @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(13,13,13,0.3); } 50% { box-shadow: 0 0 0 8px rgba(13,13,13,0); } }
+        .loading-progress {
+            width: 320px;
+            height: 2px;
+            background: var(--rule);
+            margin-top: 24px;
+            overflow: hidden;
+            border-radius: 1px;
+        }
+        .loading-progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* === Footer === */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+        .footer a { color: var(--accent); text-decoration: none; }
+
+        /* === Responsive === */
+        @media (max-width: 640px) {
+            .hero { padding: 100px 20px 40px; }
+            .hero-title { font-size: 28px; }
+            .input-card { margin: 20px 16px 0; padding: 24px; }
+            .nav { padding: 0 20px; }
+            .dim-tags { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo"><span>MAA</span> · 市场分析</div>
+        <div class="nav-links">
+            <a href="/" class="active">分析</a>
+            <a href="/history">历史报告</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-tag">AI-POWERED MARKET INSIGHT</div>
+        <h1 class="hero-title">洞察中国市场<br>一份报告，五个维度</h1>
+        <p class="hero-sub">输入品牌名，AI 自动搜集真实网络数据，生成结构化市场分析报告。价格、卖点、渠道、人群、竞争——五维度全覆盖。</p>
+        <div class="hero-rule"></div>
+    </section>
+
+    <!-- Input -->
+    <div class="input-card">
+        <div class="input-label">输入分析品牌</div>
+        <div class="input-row">
+            <input type="text" id="brandInput" placeholder="如：星巴克、瑞幸咖啡、Manner..." autofocus />
+            <button class="btn-analyze" id="analyzeBtn" onclick="startAnalysis()">开始分析</button>
+        </div>
+        <div class="dim-tags">
+            <span class="dim-tag d1">D1 价格分析</span>
+            <span class="dim-tag d2">D2 核心卖点</span>
+            <span class="dim-tag d3">D3 销售渠道</span>
+            <span class="dim-tag d4">D4 目标人群</span>
+            <span class="dim-tag d5">D5 竞争态势</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-brand" id="loadingBrand"></div>
+        <div class="loading-subtitle" id="loadingSubtitle">正在生成市场洞察...</div>
+        <div class="loading-steps">
+            <div class="ls-step" id="lsStep1"><div class="ls-dot">1</div>数据搜集 · DuckDuckGo</div>
+            <div class="ls-step" id="lsStep2"><div class="ls-dot">2</div>AI 结构化分析 · LLM</div>
+            <div class="ls-step" id="lsStep3"><div class="ls-dot">3</div>生成 PDF 报告</div>
+        </div>
+        <div class="loading-progress">
+            <div class="loading-progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        MAA · 市场分析 AI Agent — <a href="/history">查看历史报告</a>
+    </div>
+
+    <script>
+        let currentStep = 0;
+
+        async function startAnalysis() {
+            const brand = document.getElementById('brandInput').value.trim();
+            if (!brand) return;
+
+            const overlay = document.getElementById('loadingOverlay');
+            const btn = document.getElementById('analyzeBtn');
+            btn.disabled = true;
+            overlay.classList.add('active');
+
+            document.getElementById('loadingBrand').textContent = brand;
+            currentStep = 0;
+            setStep(1, 'running');
+            setProgress(10);
+
+            try {
+                const resp = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ brand }),
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.detail || err.error || '分析失败');
+                }
+
+                setStep(1, 'done');
+                setStep(2, 'running');
+                setProgress(40);
+                document.getElementById('loadingSubtitle').textContent = 'AI 正在进行结构化分析...';
+
+                const data = await resp.json();
+
+                setStep(2, 'done');
+                setStep(3, 'running');
+                setProgress(80);
+                document.getElementById('loadingSubtitle').textContent = '正在生成 PDF 报告...';
+
+                await new Promise(r => setTimeout(r, 300));
+
+                setStep(3, 'done');
+                setProgress(100);
+                await new Promise(r => setTimeout(r, 400));
+
+                // 跳转到报告详情页
+                window.location.href = `/report/${data.report_id}`;
+
+            } catch (err) {
+                overlay.classList.remove('active');
+                btn.disabled = false;
+                alert('分析失败: ' + err.message);
+            }
+        }
+
+        function setStep(n, state) {
+            const el = document.getElementById('lsStep' + n);
+            el.className = 'ls-step' + (state ? ' ' + state : '');
+        }
+
+        function setProgress(pct) {
+            document.getElementById('progressBar').style.width = pct + '%';
+        }
+
+        document.getElementById('brandInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') startAnalysis();
+        });
+    </script>
+</body>
+</html>

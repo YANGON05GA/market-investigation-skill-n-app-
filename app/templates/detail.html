@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAA · 报告详情</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0d0d0d;
+            --paper: #f4f1ec;
+            --accent: #c23b22;
+            --accent-soft: rgba(194,59,34,0.08);
+            --dim1: #c23b22;
+            --dim2: #2a4a7f;
+            --dim3: #6b3fa0;
+            --dim4: #1a3a5c;
+            --dim5: #3d3d3d;
+            --muted: #8a8a8a;
+            --rule: #d4d0c8;
+            --card-shadow: 0 1px 3px rgba(13,13,13,0.06), 0 6px 16px rgba(13,13,13,0.04);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* === Nav === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; height: 56px;
+            background: rgba(244,241,236,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav-logo {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900; font-size: 20px;
+            letter-spacing: 0.02em; color: var(--ink);
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            font-size: 13px; font-weight: 500; color: var(--muted);
+            text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--ink); }
+
+        /* === Report Header === */
+        .report-header {
+            max-width: 900px; margin: 0 auto;
+            padding: 100px 40px 24px;
+            opacity: 0; animation: fadeIn 0.6s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+        .rh-brand {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900; font-size: 36px;
+            color: var(--ink); margin-bottom: 4px;
+        }
+        .rh-sub {
+            font-size: 14px; color: var(--accent);
+            font-weight: 700; letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+        .rh-meta {
+            display: flex; align-items: center; gap: 16px;
+            font-size: 13px; color: var(--muted); letter-spacing: 0.03em;
+        }
+        .rh-rule {
+            width: 60px; height: 3px; background: var(--accent); margin: 24px 0 0;
+        }
+
+        /* === Score Overview === */
+        .score-overview {
+            max-width: 900px; margin: 0 auto;
+            padding: 32px 40px;
+        }
+        .so-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700; font-size: 20px;
+            margin-bottom: 20px;
+            opacity: 0; animation: fadeUp 0.5s ease forwards; animation-delay: 0.2s;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .so-scores {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+        .so-card {
+            background: #fff; border: 1px solid var(--rule);
+            border-radius: 8px; padding: 20px 16px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative; overflow: hidden;
+            opacity: 0; animation: fadeUp 0.4s ease forwards;
+        }
+        .so-card:nth-child(1) { animation-delay: 0.25s; }
+        .so-card:nth-child(2) { animation-delay: 0.30s; }
+        .so-card:nth-child(3) { animation-delay: 0.35s; }
+        .so-card:nth-child(4) { animation-delay: 0.40s; }
+        .so-card:nth-child(5) { animation-delay: 0.45s; }
+        .so-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .so-card.d1::before { background: var(--dim1); }
+        .so-card.d2::before { background: var(--dim2); }
+        .so-card.d3::before { background: var(--dim3); }
+        .so-card.d4::before { background: var(--dim4); }
+        .so-card.d5::before { background: var(--dim5); }
+
+        .so-dim-label {
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.08em; color: var(--muted);
+            margin-bottom: 8px;
+        }
+        .so-dim-name {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700; font-size: 15px;
+            margin-bottom: 12px;
+        }
+        .so-score-num {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 900; font-size: 36px;
+            line-height: 1;
+        }
+        .so-card.d1 .so-score-num { color: var(--dim1); }
+        .so-card.d2 .so-score-num { color: var(--dim2); }
+        .so-card.d3 .so-score-num { color: var(--dim3); }
+        .so-card.d4 .so-score-num { color: var(--dim4); }
+        .so-card.d5 .so-score-num { color: var(--dim5); }
+        .so-score-max {
+            font-size: 14px; color: var(--muted); font-weight: 300;
+        }
+        .so-bar {
+            height: 4px; background: var(--rule);
+            border-radius: 2px; margin-top: 12px;
+            overflow: hidden;
+        }
+        .so-bar-fill {
+            height: 100%; border-radius: 2px;
+            transition: width 1s ease;
+        }
+        .so-card.d1 .so-bar-fill { background: var(--dim1); }
+        .so-card.d2 .so-bar-fill { background: var(--dim2); }
+        .so-card.d3 .so-bar-fill { background: var(--dim3); }
+        .so-card.d4 .so-bar-fill { background: var(--dim4); }
+        .so-card.d5 .so-bar-fill { background: var(--dim5); }
+
+        .so-reason {
+            font-size: 11px; color: var(--muted);
+            margin-top: 8px; line-height: 1.5;
+        }
+
+        /* === Competitor Matrix === */
+        .competitor-section {
+            max-width: 900px; margin: 0 auto;
+            padding: 24px 40px;
+            opacity: 0; animation: fadeUp 0.5s ease forwards; animation-delay: 0.5s;
+        }
+        .cs-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700; font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: var(--card-shadow);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .comp-table th {
+            background: var(--ink); color: #fff;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 0.06em;
+            padding: 14px 16px; text-align: left;
+        }
+        .comp-table td {
+            padding: 12px 16px; font-size: 13px;
+            border-bottom: 1px solid var(--rule);
+            line-height: 1.5;
+        }
+        .comp-table tr:last-child td { border-bottom: none; }
+        .comp-table tr:nth-child(even) td { background: rgba(244,241,236,0.5); }
+        .comp-brand-row td { background: var(--accent-soft) !important; font-weight: 700; }
+
+        /* === Dimension Sections === */
+        .dim-sections {
+            max-width: 900px; margin: 0 auto;
+            padding: 24px 40px;
+        }
+        .dim-card {
+            background: #fff; border: 1px solid var(--rule);
+            border-radius: 8px; padding: 28px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 24px;
+            position: relative; overflow: hidden;
+            opacity: 0; animation: fadeUp 0.4s ease forwards;
+        }
+        .dim-card::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 5px;
+        }
+        .dim-card.d1::before { background: var(--dim1); }
+        .dim-card.d2::before { background: var(--dim2); }
+        .dim-card.d3::before { background: var(--dim3); }
+        .dim-card.d4::before { background: var(--dim4); }
+        .dim-card.d5::before { background: var(--dim5); }
+
+        .dc-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .dc-code {
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.1em;
+            padding: 4px 10px; border-radius: 4px;
+        }
+        .dc-code.d1 { background: rgba(194,59,34,0.1); color: var(--dim1); }
+        .dc-code.d2 { background: rgba(42,74,127,0.1); color: var(--dim2); }
+        .dc-code.d3 { background: rgba(107,63,160,0.1); color: var(--dim3); }
+        .dc-code.d4 { background: rgba(26,58,92,0.1); color: var(--dim4); }
+        .dc-code.d5 { background: rgba(61,61,61,0.1); color: var(--dim5); }
+
+        .dc-name {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900; font-size: 22px;
+        }
+        .dc-score-badge {
+            font-size: 14px; font-weight: 900;
+            padding: 6px 14px; border-radius: 6px;
+        }
+        .dc-score-badge.d1 { background: var(--dim1); color: #fff; }
+        .dc-score-badge.d2 { background: var(--dim2); color: #fff; }
+        .dc-score-badge.d3 { background: var(--dim3); color: #fff; }
+        .dc-score-badge.d4 { background: var(--dim4); color: #fff; }
+        .dc-score-badge.d5 { background: var(--dim5); color: #fff; }
+
+        .dc-block { margin-bottom: 16px; }
+        .dc-block-title {
+            font-size: 12px; font-weight: 700;
+            letter-spacing: 0.08em; color: var(--muted);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--rule);
+            padding-bottom: 6px;
+        }
+        .dc-item {
+            font-size: 14px; line-height: 1.7;
+            padding: 6px 0 6px 20px;
+            position: relative;
+        }
+        .dc-item::before {
+            content: '';
+            position: absolute; left: 6px; top: 10px;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+        }
+        .dim-card.d1 .dc-item::before { background: var(--dim1); }
+        .dim-card.d2 .dc-item::before { background: var(--dim2); }
+        .dim-card.d3 .dc-item::before { background: var(--dim3); }
+        .dim-card.d4 .dc-item::before { background: var(--dim4); }
+        .dim-card.d5 .dc-item::before { background: var(--dim5); }
+
+        /* === Actions === */
+        .report-actions {
+            max-width: 900px; margin: 0 auto;
+            padding: 20px 40px 60px;
+            display: flex; gap: 12px; justify-content: center;
+        }
+        .ra-btn {
+            padding: 12px 28px;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 0.06em;
+            border-radius: 6px; border: 1px solid;
+            cursor: pointer; text-decoration: none;
+            transition: transform 0.15s;
+        }
+        .ra-btn:hover { transform: translateY(-1px); }
+        .ra-btn-pdf {
+            background: var(--accent); color: #fff;
+            border-color: var(--accent);
+        }
+        .ra-btn-new {
+            background: #fff; color: var(--ink);
+            border-color: var(--rule);
+        }
+        .ra-btn-history {
+            background: #fff; color: var(--muted);
+            border-color: var(--rule);
+        }
+
+        /* === Loading / Error === */
+        .detail-loading {
+            max-width: 900px; margin: 0 auto;
+            padding: 200px 40px;
+            text-align: center;
+        }
+        .detail-loading .spinner {
+            width: 40px; height: 40px;
+            border: 3px solid var(--rule);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .detail-error {
+            max-width: 900px; margin: 0 auto;
+            padding: 200px 40px; text-align: center;
+        }
+        .detail-error-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700; font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .detail-error-sub { font-size: 14px; color: var(--muted); }
+
+        @media (max-width: 768px) {
+            .so-scores { grid-template-columns: repeat(3, 1fr); }
+            .report-header, .score-overview, .dim-sections, .competitor-section, .report-actions {
+                padding-left: 20px; padding-right: 20px;
+            }
+            .nav { padding: 0 20px; }
+        }
+        @media (max-width: 480px) {
+            .so-scores { grid-template-columns: repeat(2, 1fr); }
+            .rh-brand { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-logo"><span>MAA</span> · 市场分析</div>
+        <div class="nav-links">
+            <a href="/">分析</a>
+            <a href="/history">历史报告</a>
+        </div>
+    </nav>
+
+    <div class="detail-loading" id="detailLoading">
+        <div class="spinner"></div>
+        <p style="font-size:14px;color:var(--muted)">正在加载报告...</p>
+    </div>
+
+    <div class="detail-error" id="detailError" style="display:none;">
+        <div class="detail-error-title">报告不存在</div>
+        <div class="detail-error-sub">该报告可能已被删除</div>
+        <a href="/" class="ra-btn ra-btn-new" style="margin-top:20px;display:inline-block;">返回首页</a>
+    </div>
+
+    <div id="reportContent" style="display:none;">
+        <!-- Header -->
+        <div class="report-header">
+            <div class="rh-brand" id="rhBrand"></div>
+            <div class="rh-sub">中国市场分析报告</div>
+            <div class="rh-meta">
+                <span id="rhDate"></span>
+                <span>·</span>
+                <span>DuckDuckGo + LLM</span>
+            </div>
+            <div class="rh-rule"></div>
+        </div>
+
+        <!-- Score Overview -->
+        <div class="score-overview">
+            <div class="so-title">五维度评分概览</div>
+            <div class="so-scores" id="soScores"></div>
+        </div>
+
+        <!-- Competitor Matrix -->
+        <div class="competitor-section" id="competitorSection" style="display:none;">
+            <div class="cs-title">竞品对比矩阵</div>
+            <table class="comp-table" id="compTable"></table>
+        </div>
+
+        <!-- Dimension Cards -->
+        <div class="dim-sections" id="dimSections"></div>
+
+        <!-- Actions -->
+        <div class="report-actions">
+            <a class="ra-btn ra-btn-pdf" id="pdfBtn" href="#" download>下载 PDF 报告</a>
+            <a class="ra-btn ra-btn-new" href="/">新建分析</a>
+            <a class="ra-btn ra-btn-history" href="/history">历史报告</a>
+        </div>
+    </div>
+
+    <script>
+        const DIMS = {
+            D1: { name: "价格分析", css: "d1" },
+            D2: { name: "核心卖点", css: "d2" },
+            D3: { name: "销售渠道", css: "d3" },
+            D4: { name: "目标人群", css: "d4" },
+            D5: { name: "竞争态势", css: "d5" },
+        };
+
+        async function loadReport() {
+            const path = window.location.pathname;
+            const id = parseInt(path.split('/').pop());
+
+            try {
+                const resp = await fetch(`/api/reports/${id}`);
+                if (!resp.ok) {
+                    document.getElementById('detailLoading').style.display = 'none';
+                    document.getElementById('detailError').style.display = 'block';
+                    return;
+                }
+                const report = await resp.json();
+                renderReport(report);
+            } catch (err) {
+                document.getElementById('detailLoading').style.display = 'none';
+                document.getElementById('detailError').style.display = 'block';
+            }
+        }
+
+        function renderReport(report) {
+            document.getElementById('detailLoading').style.display = 'none';
+            document.getElementById('reportContent').style.display = 'block';
+
+            const analysis = report.analysis || {};
+            const brand = report.brand;
+
+            // Header
+            document.getElementById('rhBrand').textContent = brand;
+            document.getElementById('rhDate').textContent = report.created_at;
+
+            // PDF button
+            if (report.pdf_filename) {
+                document.getElementById('pdfBtn').href = `/api/reports/${report.id}/pdf`;
+            }
+
+            // Score overview
+            const scoresEl = document.getElementById('soScores');
+            scoresEl.innerHTML = '';
+            for (const [code, info] of Object.entries(DIMS)) {
+                const dimData = analysis[code] || {};
+                const score = dimData.score || '-';
+                const reason = dimData.score_reason || '';
+
+                const card = document.createElement('div');
+                card.className = `so-card ${info.css}`;
+                const barWidth = typeof score === 'number' ? (score * 10) : 0;
+                card.innerHTML = `
+                    <div class="so-dim-label">${code}</div>
+                    <div class="so-dim-name">${info.name}</div>
+                    <div class="so-score-num">${score}<span class="so-score-max">/10</span></div>
+                    <div class="so-bar"><div class="so-bar-fill" style="width:${barWidth}%"></div></div>
+                    ${reason ? `<div class="so-reason">${reason}</div>` : ''}
+                `;
+                scoresEl.appendChild(card);
+            }
+
+            // Competitor matrix
+            const d5 = analysis.D5 || {};
+            const competitors = d5.competitors || [];
+            if (competitors.length > 0) {
+                const section = document.getElementById('competitorSection');
+                section.style.display = 'block';
+                const table = document.getElementById('compTable');
+
+                let html = `<thead><tr>
+                    <th>品牌</th><th>市场份额</th><th>核心优势</th><th>主要劣势</th>
+                </tr></thead><tbody>`;
+                html += `<tr class="comp-brand-row">
+                    <td><strong>${brand}</strong></td><td>—</td><td>（详见分析）</td><td>（详见分析）</td>
+                </tr>`;
+                for (const c of competitors) {
+                    html += `<tr>
+                        <td>${c.name || ''}</td>
+                        <td>${c.market_share || ''}</td>
+                        <td>${c.advantage || ''}</td>
+                        <td>${c.weakness || ''}</td>
+                    </tr>`;
+                }
+                html += '</tbody>';
+                table.innerHTML = html;
+            }
+
+            // Dimension cards
+            const dimEl = document.getElementById('dimSections');
+            dimEl.innerHTML = '';
+            for (const [code, info] of Object.entries(DIMS)) {
+                const dimData = analysis[code] || {};
+                const score = dimData.score || '-';
+
+                const card = document.createElement('div');
+                card.className = `dim-card ${info.css}`;
+                card.style.animationDelay = `${0.5 + Object.keys(DIMS).indexOf(code) * 0.08}s`;
+
+                const findings = (dimData.findings || []).map(f => `<div class="dc-item">${f}</div>`).join('');
+                const evidence = (dimData.evidence || []).map(e => `<div class="dc-item">${e}</div>`).join('');
+                const recs = (dimData.recommendations || []).map(r => `<div class="dc-item">${r}</div>`).join('');
+
+                card.innerHTML = `
+                    <div class="dc-header">
+                        <div>
+                            <span class="dc-code ${info.css}">${code}</span>
+                            <span class="dc-name">${info.name}</span>
+                        </div>
+                        <div class="dc-score-badge ${info.css}">${score}/10</div>
+                    </div>
+                    ${findings ? `<div class="dc-block"><div class="dc-block-title">核心发现</div>${findings}</div>` : ''}
+                    ${evidence ? `<div class="dc-block"><div class="dc-block-title">数据支撑</div>${evidence}</div>` : ''}
+                    ${recs ? `<div class="dc-block"><div class="dc-block-title">行动建议</div>${recs}</div>` : ''}
+                `;
+                dimEl.appendChild(card);
+            }
+        }
+
+        loadReport();
+    </script>
+</body>
+</html>

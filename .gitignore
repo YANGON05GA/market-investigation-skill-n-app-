@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environment & secrets
+.env
+*.pem
+*.key
+.env.local
+.env.*.local
+
+# Database (runtime-generated)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated reports & charts (runtime-generated)
+app/static/reports/*.pdf
+app/static/reports/*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/

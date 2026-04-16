@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAA · 历史报告</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0d0d0d;
+            --paper: #f4f1ec;
+            --accent: #c23b22;
+            --accent-soft: rgba(194,59,34,0.08);
+            --muted: #8a8a8a;
+            --rule: #d4d0c8;
+            --card-shadow: 0 1px 3px rgba(13,13,13,0.06), 0 6px 16px rgba(13,13,13,0.04);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* === Nav === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; height: 56px;
+            background: rgba(244,241,236,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+        }
+        .nav-logo {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900; font-size: 20px;
+            letter-spacing: 0.02em; color: var(--ink);
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            font-size: 13px; font-weight: 500; color: var(--muted);
+            text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+        /* === Page Header === */
+        .page-header {
+            max-width: 900px; margin: 0 auto;
+            padding: 100px 40px 40px;
+        }
+        .page-header-tag {
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 12px;
+            opacity: 0; animation: fadeUp 0.5s ease forwards;
+        }
+        .page-header-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900; font-size: 32px;
+            margin-bottom: 8px;
+            opacity: 0; animation: fadeUp 0.5s ease forwards; animation-delay: 0.1s;
+        }
+        .page-header-sub {
+            font-size: 14px; color: var(--muted); letter-spacing: 0.03em;
+            opacity: 0; animation: fadeUp 0.5s ease forwards; animation-delay: 0.15s;
+        }
+        .page-rule {
+            width: 60px; height: 3px; background: var(--accent);
+            margin: 20px 0 0;
+            opacity: 0; animation: fadeUp 0.5s ease forwards; animation-delay: 0.2s;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === Reports Grid === */
+        .reports-grid {
+            max-width: 900px; margin: 0 auto;
+            padding: 32px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .report-card {
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 0.4s ease forwards;
+        }
+        .report-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(13,13,13,0.1);
+        }
+        .report-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .rc-brand {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 900; font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+        .rc-date {
+            font-size: 12px; color: var(--muted);
+            letter-spacing: 0.04em; margin-bottom: 12px;
+        }
+        .rc-dims {
+            display: flex; gap: 4px;
+        }
+        .rc-dim {
+            padding: 3px 8px; font-size: 10px; font-weight: 700;
+            letter-spacing: 0.05em; border-radius: 3px;
+        }
+        .rc-dim.d1 { background: rgba(194,59,34,0.1); color: #c23b22; }
+        .rc-dim.d2 { background: rgba(42,74,127,0.1); color: #2a4a7f; }
+        .rc-dim.d3 { background: rgba(107,63,160,0.1); color: #6b3fa0; }
+        .rc-dim.d4 { background: rgba(26,58,92,0.1); color: #1a3a5c; }
+        .rc-dim.d5 { background: rgba(61,61,61,0.1); color: #3d3d3d; }
+
+        .rc-actions {
+            display: flex; gap: 8px; margin-top: 16px;
+        }
+        .rc-btn {
+            padding: 6px 14px; font-size: 12px; font-weight: 500;
+            letter-spacing: 0.04em; border-radius: 4px; border: 1px solid;
+            cursor: pointer; text-decoration: none; transition: opacity 0.2s;
+        }
+        .rc-btn-view {
+            color: var(--ink); background: #fff; border-color: var(--rule);
+        }
+        .rc-btn-view:hover { background: var(--paper); }
+        .rc-btn-pdf {
+            color: var(--accent); background: var(--accent-soft); border-color: rgba(194,59,34,0.2);
+        }
+        .rc-btn-pdf:hover { background: rgba(194,59,34,0.15); }
+        .rc-btn-del {
+            color: var(--muted); background: transparent; border-color: var(--rule);
+        }
+        .rc-btn-del:hover { color: var(--accent); border-color: var(--accent); }
+
+        /* === Empty State === */
+        .empty-state {
+            max-width: 900px; margin: 0 auto;
+            padding: 80px 40px; text-align: center;
+        }
+        .empty-icon {
+            font-size: 48px; color: var(--rule); margin-bottom: 16px;
+        }
+        .empty-title {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700; font-size: 20px; margin-bottom: 8px;
+        }
+        .empty-sub { font-size: 14px; color: var(--muted); }
+        .empty-link {
+            display: inline-block; margin-top: 20px;
+            padding: 12px 24px; background: var(--accent);
+            color: #fff; border-radius: 6px;
+            font-size: 14px; font-weight: 700; letter-spacing: 0.06em;
+            text-decoration: none; transition: transform 0.15s;
+        }
+        .empty-link:hover { transform: translateY(-1px); }
+
+        @media (max-width: 640px) {
+            .page-header { padding: 80px 20px 24px; }
+            .reports-grid { padding: 20px; }
+            .nav { padding: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-logo"><span>MAA</span> · 市场分析</div>
+        <div class="nav-links">
+            <a href="/">分析</a>
+            <a href="/history" class="active">历史报告</a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="page-header-tag">ARCHIVE</div>
+        <h1 class="page-header-title">历史报告</h1>
+        <p class="page-header-sub">所有已完成的市场分析报告</p>
+        <div class="page-rule"></div>
+    </div>
+
+    <div class="reports-grid" id="reportsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">&#9776;</div>
+        <div class="empty-title">暂无历史报告</div>
+        <div class="empty-sub">开始你的第一次市场分析吧</div>
+        <a href="/" class="empty-link">开始分析</a>
+    </div>
+
+    <script>
+        async function loadReports() {
+            try {
+                const resp = await fetch('/api/reports');
+                const reports = await resp.json();
+
+                const grid = document.getElementById('reportsGrid');
+                const empty = document.getElementById('emptyState');
+
+                if (reports.length === 0) {
+                    grid.style.display = 'none';
+                    empty.style.display = 'block';
+                    return;
+                }
+
+                grid.style.display = 'grid';
+                empty.style.display = 'none';
+                grid.innerHTML = '';
+
+                reports.forEach((r, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'report-card';
+                    card.style.animationDelay = `${0.25 + i * 0.06}s`;
+
+                    const pdfUrl = r.pdf_filename ? `/api/reports/${r.id}/pdf` : '#';
+                    const pdfBtn = r.pdf_filename
+                        ? `<a class="rc-btn rc-btn-pdf" href="${pdfUrl}" download>PDF</a>`
+                        : '';
+
+                    card.innerHTML = `
+                        <div class="rc-brand">${r.brand}</div>
+                        <div class="rc-date">${r.created_at}</div>
+                        <div class="rc-dims">
+                            <span class="rc-dim d1">D1</span>
+                            <span class="rc-dim d2">D2</span>
+                            <span class="rc-dim d3">D3</span>
+                            <span class="rc-dim d4">D4</span>
+                            <span class="rc-dim d5">D5</span>
+                        </div>
+                        <div class="rc-actions">
+                            <a class="rc-btn rc-btn-view" href="/report/${r.id}">查看详情</a>
+                            ${pdfBtn}
+                            <button class="rc-btn rc-btn-del" onclick="deleteReport(${r.id}, event)">删除</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error('加载失败:', err);
+            }
+        }
+
+        async function deleteReport(id, event) {
+            event.stopPropagation();
+            if (!confirm('确定删除此报告？')) return;
+            try {
+                await fetch(`/api/reports/${id}`, { method: 'DELETE' });
+                loadReports();
+            } catch (err) {
+                alert('删除失败: ' + err.message);
+            }
+        }
+
+        loadReports();
+    </script>
+</body>
+</html>
